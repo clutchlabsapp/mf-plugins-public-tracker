@@ -7,6 +7,7 @@
   "author": "Clutch Labs",
   "homepage": "https://github.com/clutchlabsapp/mf-plugins-public-tracker",
   "permissions": ["records.read:task", "records.read:initiative", "records.read:group", "files.write"],
+  "minMissionFlowVersion": "v2026.12.25",
   "setup": { "objects": ["objects/tracker.json"] },
   "logic": { "entry": "logic/index.ts", "beforeSave": ["publictracker__tracker"] },
   "screens": [{ "id": "pages", "title": "Public trackers", "audience": "admins" }],
