@@ -3,6 +3,7 @@
 // the page asks the endpoint for the tasks each time someone opens it.
 import { files, records, ValidationError } from "mission-flow"
 import { fileName, page } from "./page"
+import { trackerPage } from "./sitepage"
 import { contents, readAddress, readStatuses, TRACKER } from "./tracker"
 
 export function beforeSave(record: any) {
@@ -42,6 +43,9 @@ export const endpoints = {
     return { headers: { "Cache-Control": "public, max-age=60" }, body: contents(found[0]) }
   },
 }
+
+// A page MissionFlow serves itself, so no file has to go on another website.
+export const pages = { tracker: trackerPage }
 
 export const screens = {
   pages: {
