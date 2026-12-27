@@ -13,9 +13,15 @@ Feature: Public Tracker checks each tracker before it is saved
 
   Scenario: A status listed twice is refused
     When I start a tracker "Gala progress" with these statuses:
-      | Open: Planned |
-      | open: To do   |
+      | Open |
+      | open |
     Then the field "Statuses to show" says "List each status once"
+
+  Scenario: A status MissionFlow doesn't have is refused
+    When I start a tracker "Gala progress" with these statuses:
+      | Open        |
+      | Open: To do |
+    Then the field "Statuses to show" says "Not a status: Open: To do"
 
   Scenario: The next tracker copies the address, without its path
     When I create a new Tracker:

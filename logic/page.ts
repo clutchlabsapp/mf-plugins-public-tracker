@@ -92,16 +92,16 @@ const make = (tag, text, className) => {
 // A date with no time is the same day everywhere, so it's read and shown in UTC.
 const day = (text, options) => new Intl.DateTimeFormat(undefined, { ...options, timeZone: "UTC" }).format(new Date(text + "T00:00:00Z"))
 
-function card(task, withStatus) {
+function card(task, withStatus, labels) {
   const item = make("li")
   item.append(make("h3", task.title))
   const details = [
-    ["Status", withStatus && task.heading],
-    ["Due", task.dueDate && day(task.dueDate, { day: "numeric", month: "short", year: "numeric" })],
-    ["Priority", task.priority],
-    ["Part of", task.initiative],
-    ["Group", task.group],
-    ["Assigned to", task.owner],
+    [labels.status, withStatus && task.heading],
+    [labels.dueDate, task.dueDate && day(task.dueDate, { day: "numeric", month: "short", year: "numeric" })],
+    [labels.priority, task.priority],
+    [labels.initiative, task.initiative],
+    [labels.group, task.group],
+    [labels.owner, task.owner],
   ].filter((detail) => detail[1])
   if (details.length) {
     const list = make("dl")
@@ -116,14 +116,14 @@ function card(task, withStatus) {
   return item
 }
 
-function section(heading, tasks, withStatus) {
+function section(heading, tasks, withStatus, labels) {
   const part = make("section")
   const title = make("h2", heading)
   title.append(make("span", String(tasks.length)))
   part.append(title)
   if (tasks.length) {
     const list = make("ul")
-    list.append(...tasks.map((task) => card(task, withStatus)))
+    list.append(...tasks.map((task) => card(task, withStatus, labels)))
     part.append(list)
   } else {
     part.append(make("p", "Nothing here right now.", "empty"))
@@ -141,12 +141,14 @@ function draw(tracker) {
   if (!tracker.tasks.length) return
   const holder = at("tasks")
   holder.className = tracker.layout
+  // Pages made before the names came from MissionFlow get these.
+  const labels = tracker.labels || { status: "Status", dueDate: "Due Date", priority: "Priority", initiative: "Initiative", group: "Group", owner: "Owner" }
   if (tracker.layout === "roadmap") {
     const months = [...new Set(tracker.tasks.map((task) => task.month || ""))].sort((a, b) => (a || "9999").localeCompare(b || "9999"))
     holder.append(...months.map((month) => section(month ? day(month + "-01", { month: "long", year: "numeric" }) : "No date yet",
-      tracker.tasks.filter((task) => (task.month || "") === month), true)))
+      tracker.tasks.filter((task) => (task.month || "") === month), true, labels)))
   } else {
-    holder.append(...tracker.headings.map((heading) => section(heading, tracker.tasks.filter((task) => task.heading === heading), false)))
+    holder.append(...tracker.headings.map((heading) => section(heading, tracker.tasks.filter((task) => task.heading === heading), false, labels)))
   }
 }
 

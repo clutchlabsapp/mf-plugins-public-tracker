@@ -3,7 +3,7 @@
 // time someone opens it, so it needs no script and shows the tasks as they
 // are now. It shows just what the downloadable page does: contents() decides.
 import { records } from "mission-flow"
-import { contents, Task, TRACKER } from "./tracker"
+import { contents, Labels, Task, TRACKER } from "./tracker"
 
 const ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 
@@ -42,11 +42,11 @@ export function trackerPage(request: any) {
   } else if (tracker.layout === "roadmap") {
     const months = [...new Set(tracker.tasks.map((t) => t.month ?? ""))].sort((a, b) => (a || "9999").localeCompare(b || "9999"))
     for (const month of months) {
-      parts.push(section(month ? monthName(month) : "No date yet", tracker.tasks.filter((t) => (t.month ?? "") === month), true))
+      parts.push(section(month ? monthName(month) : "No date yet", tracker.tasks.filter((t) => (t.month ?? "") === month), true, tracker.labels))
     }
   } else {
     parts.push({ type: "row", children: tracker.headings.map((heading) =>
-      section(heading, tracker.tasks.filter((t) => t.heading === heading), false)) })
+      section(heading, tracker.tasks.filter((t) => t.heading === heading), false, tracker.labels)) })
   }
   if (tracker.more) parts.push({ type: "text", text: "Only the most recent work is shown here." })
   return { title: tracker.title, description: tracker.introduction.slice(0, 300), parts }
@@ -54,22 +54,22 @@ export function trackerPage(request: any) {
 
 // A column of the board, or a month of the roadmap: a card holding a card
 // for each task.
-function section(heading: string, tasks: Task[], withStatus: boolean) {
+function section(heading: string, tasks: Task[], withStatus: boolean, labels: Labels) {
   return {
     type: "card",
     title: `${heading} (${tasks.length})`,
-    children: tasks.length ? tasks.map((t) => card(t, withStatus)) : [{ type: "text", text: "Nothing here right now." }],
+    children: tasks.length ? tasks.map((t) => card(t, withStatus, labels)) : [{ type: "text", text: "Nothing here right now." }],
   }
 }
 
-function card(task: Task, withStatus: boolean) {
+function card(task: Task, withStatus: boolean, labels: Labels) {
   const details = [
-    ["Status", withStatus ? task.heading : undefined],
-    ["Due", task.dueDate && dayName(task.dueDate)],
-    ["Priority", task.priority],
-    ["Part of", task.initiative],
-    ["Group", task.group],
-    ["Assigned to", task.owner],
+    [labels.status, withStatus ? task.heading : undefined],
+    [labels.dueDate, task.dueDate && dayName(task.dueDate)],
+    [labels.priority, task.priority],
+    [labels.initiative, task.initiative],
+    [labels.group, task.group],
+    [labels.owner, task.owner],
   ].filter(([, value]) => value).map(([name, value]) => `${name}: ${value}`)
   const children: any[] = []
   if (details.length) children.push({ type: "text", text: details.join(" · ") })

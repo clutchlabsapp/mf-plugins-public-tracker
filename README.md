@@ -32,10 +32,10 @@ reach. The desktop app isn't, so pages can't get tasks from it.
    status) or **Roadmap** (tasks by the month they're due).
 2. Choose the tasks: one initiative, one group, some priorities. **With all
    three blank, it shows every task you have.**
-3. Under **Statuses to show**, put one status on each line, in order, then a
-   colon and what the page calls it, such as `In Progress: Under way`. Two
-   statuses with the same words share a column. Tasks with any other status are
-   left out.
+3. Under **Statuses to show**, put one task status on each line, as
+   MissionFlow names it, such as `In Progress`, in the order the page shows
+   them. Tasks with any other status are left out. Leave it blank to show every
+   status.
 4. Select the details to show. A task's subject and status always show.
 5. Fill in **MissionFlow address**, the address where you sign in. Later
    trackers copy it.

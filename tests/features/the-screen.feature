@@ -19,9 +19,9 @@ Feature: The "Public trackers" screen shows what anyone could see, and makes the
     Then I see "This tracker isn't published."
     And I see "Fill in MissionFlow address on the tracker first."
     And the screen lists:
-      | Task           | Status    | Due        |
-      | Find a caterer | Under way | 2027-03-05 |
-      | Print programs | Planned   |            |
+      | Subject        | Status      | Due Date   |
+      | Find a caterer | In Progress | 2027-03-05 |
+      | Print programs | Open        |            |
 
   Scenario: With no trackers yet, the screen says what one is
     When I open the plugin's screen "pages"

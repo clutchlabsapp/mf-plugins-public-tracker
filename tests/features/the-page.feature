@@ -27,10 +27,10 @@ Feature: A tracker's page shows the community the work under way
     And a visitor opens the page
     Then the visitor sees "Want to help? Call us."
     And the visitor's page shows:
-      | Planned         | Under way      | On hold | Done          |
+      | Open            | In Progress    | Waiting | Done          |
       | Print programs  | Find a caterer |         | Book the hall |
       | Plan the thanks |                |         |               |
-    And the visitor's card "Find a caterer" says "Due: Mar 5, 2027"
+    And the visitor's card "Find a caterer" says "Due Date: Mar 5, 2027"
     And the visitor's browser was never sent "Hire a magician"
     And the visitor's browser was never sent "Call about a gift"
     And the visitor's browser was never sent "Ask for the discount"
@@ -46,7 +46,7 @@ Feature: A tracker's page shows the community the work under way
       | February 2027 | March 2027     | No date yet     |
       | Book the hall | Find a caterer | Plan the thanks |
       |               | Print programs |                 |
-    And the visitor's card "Find a caterer" says "Status: Under way"
+    And the visitor's card "Find a caterer" says "Status: In Progress"
     And the visitor's card "Find a caterer" says "Priority: High"
 
   Scenario: The same page follows the tracker, until it's no longer published
@@ -68,15 +68,15 @@ Feature: A tracker's page shows the community the work under way
     And I put the tracker's page on another website
     And I create a new Tracker:
       | Title            | Everything finished |
-      | Statuses to show | Done: Finished      |
+      | Statuses to show | Done                |
     And I select "Published" on the tracker
     And I put the tracker's page on another website
     And a visitor opens the page "everything-finished.html"
     Then the visitor's page shows:
-      | Finished      |
+      | Done          |
       | Book the hall |
     When a visitor opens the page "gala-progress.html"
     Then the visitor's page shows:
-      | Planned         | Under way      | On hold | Done          |
+      | Open            | In Progress    | Waiting | Done          |
       | Print programs  | Find a caterer |         | Book the hall |
       | Plan the thanks |                |         |               |

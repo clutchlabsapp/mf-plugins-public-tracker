@@ -31,8 +31,8 @@
         { "value": "high", "label": "High", "active": true }
       ] },
     { "apiName": "statuses", "label": "Statuses to show", "type": "textarea", "maxLength": 1000,
-      "defaultValue": "Open: Planned\nIn Progress: Under way\nWaiting: On hold\nDone: Done",
-      "helpText": "One on each line, in order: the task's status, a colon, then what the page calls it. Tasks with any other status are left out." },
+      "defaultValue": "Open\nIn Progress\nWaiting\nDone",
+      "helpText": "One task status on each line, as MissionFlow names it, in the order the page shows them. Tasks with any other status are left out. Leave it blank to show every status." },
     { "apiName": "showDueDate", "label": "Show due dates", "type": "checkbox", "defaultValue": true },
     { "apiName": "showPriority", "label": "Show priorities", "type": "checkbox", "defaultValue": false },
     { "apiName": "showInitiative", "label": "Show initiatives", "type": "checkbox", "defaultValue": false },
