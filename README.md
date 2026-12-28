@@ -14,6 +14,7 @@ roadmap for the year, each at its own address.
 | Object | `objects/tracker.json` | **Tracker**: which tasks a page shows, which details, and how |
 | Screen | **Plugins › Public trackers** | Shows what anyone could see, and makes the page. Administrators only |
 | Endpoint | `/api/plugins/publictracker/tasks` | Sends a published tracker's tasks to its page |
+| Page | `/tracker?tracker=<id>` on your MissionFlow | The same tracker, served by MissionFlow itself, with no file to put anywhere |
 | Tests | `tests/` | Use the plugin in a real MissionFlow, and open its pages as a visitor. See [its README](tests/README.md) |
 
 ## Setting it up
@@ -31,10 +32,10 @@ reach. The desktop app isn't, so pages can't get tasks from it.
    status) or **Roadmap** (tasks by the month they're due).
 2. Choose the tasks: one initiative, one group, some priorities. **With all
    three blank, it shows every task you have.**
-3. Under **Statuses to show**, put one status on each line, in order, then a
-   colon and what the page calls it, such as `In Progress: Under way`. Two
-   statuses with the same words share a column. Tasks with any other status are
-   left out.
+3. Under **Statuses to show**, put one task status on each line, as
+   MissionFlow names it, such as `In Progress`, in the order the page shows
+   them. Tasks with any other status are left out. Leave it blank to show every
+   status.
 4. Select the details to show. A task's subject and status always show.
 5. Fill in **MissionFlow address**, the address where you sign in. Later
    trackers copy it.
@@ -46,6 +47,24 @@ reach. The desktop app isn't, so pages can't get tasks from it.
 
 Changing a tracker changes its page within about a minute. Make a new page only
 if your MissionFlow address changes, or an update to this plugin says to.
+
+## A page on your MissionFlow instead
+
+MissionFlow can serve a tracker's page itself, in your organization's name and
+colors, so there's no file to download or put on another website.
+
+1. On the plugin's row in **Setup › Plugins**, click **Pages** and turn on
+   **Tracker page**. It's at `/tracker` unless you change the address.
+2. Select **Published** on the tracker.
+3. Share `/tracker?tracker=<id>`, with the tracker's id from its address in
+   MissionFlow, such as
+   `https://missionflow.example.org/tracker?tracker=41C39206-2A2E-42BD-BDB8-ED04E131FEEC`.
+
+MissionFlow draws the page each time someone opens it, so it always shows the
+tasks as they are now, and it works without JavaScript. It shows exactly what
+the downloadable page does. A tracker that isn't published, or an id that
+doesn't exist, says the page isn't available. This needs a MissionFlow version
+with public pages.
 
 ## What people can see
 

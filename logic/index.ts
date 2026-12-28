@@ -3,16 +3,17 @@
 // the page asks the endpoint for the tasks each time someone opens it.
 import { files, records, ValidationError } from "mission-flow"
 import { fileName, page } from "./page"
-import { contents, readAddress, readStatuses, TRACKER } from "./tracker"
+import { trackerPage } from "./sitepage"
+import { contents, readAddress, readStatuses, taskFields, TRACKER } from "./tracker"
 
 export function beforeSave(record: any) {
   const errors: { field: string; message: string }[] = []
   const changes: Record<string, unknown> = {}
 
-  const statuses = readStatuses(record.data.statuses)
+  const { statuses, unknown } = readStatuses(record.data.statuses, taskFields().statuses)
   const values = statuses.map((s) => s.value)
-  if (values.includes("")) {
-    errors.push({ field: "statuses", message: "Start each line with a task status, such as Open: Planned" })
+  if (unknown.length) {
+    errors.push({ field: "statuses", message: `Put one task status on each line, as MissionFlow names it. Not a status: ${unknown.join(", ")}` })
   } else if (new Set(values).size < values.length) {
     errors.push({ field: "statuses", message: "List each status once" })
   }
@@ -43,6 +44,9 @@ export const endpoints = {
   },
 }
 
+// A page MissionFlow serves itself, so no file has to go on another website.
+export const pages = { tracker: trackerPage }
+
 export const screens = {
   pages: {
     render(state: any) {
@@ -69,7 +73,7 @@ export const screens = {
 }
 
 function describe(tracker: any, made: string | undefined) {
-  const { tasks, more } = contents(tracker)
+  const { tasks, more, labels: l } = contents(tracker)
   const open = { type: "link", object: TRACKER, id: tracker.id, text: `Open ${tracker.data.title}` }
   const view: any[] = []
   if (made) {
@@ -86,8 +90,8 @@ function describe(tracker: any, made: string | undefined) {
   else view.push({ type: "alert", tone: "warning", text: "Fill in MissionFlow address on the tracker first. The page gets its tasks from there." })
   view.push(open, { type: "heading", text: "What anyone with the page can see" })
   if (more) view.push({ type: "text", tone: "muted", text: "This tracker picks more tasks than a page can hold. The ones changed longest ago are left out." })
-  const columns = [["title", "Task"], ["heading", "Status"], ["month", "Month"], ["dueDate", "Due"], ["priority", "Priority"],
-    ["initiative", "Initiative"], ["group", "Group"], ["owner", "Assigned to"], ["notes", "Notes"]]
+  const columns = [["title", l.title], ["heading", l.status], ["month", "Month"], ["dueDate", l.dueDate], ["priority", l.priority],
+    ["initiative", l.initiative], ["group", l.group], ["owner", l.owner], ["notes", l.notes]]
     .filter(([key]) => key === "title" || key === "heading" || tasks.some((t: any) => t[key]))
   view.push({ type: "table", columns: columns.map(([key, label]) => ({ key, label })), rows: tasks.slice(0, 200),
     empty: "No tasks match this tracker yet." })
